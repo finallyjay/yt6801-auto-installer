@@ -102,7 +102,7 @@ mkdir -p "$OUT_DIR"
 TARBALL="$STAGE_NAME.tar.gz"
 
 # Reproducible archive with GNU tar (CI); plain tar elsewhere (e.g. macOS).
-if tar --version 2>/dev/null | grep -q 'GNU tar'; then
+if grep -q 'GNU tar' < <(tar --version 2>/dev/null); then
     if ! EPOCH="${SOURCE_DATE_EPOCH:-$(git -C "$REPO_ROOT" log -1 --format=%ct 2>/dev/null)}" || [ -z "$EPOCH" ]; then
         echo "WARNING: no git history or SOURCE_DATE_EPOCH; the archive is not reproducible" >&2
         EPOCH="$(date +%s)"
